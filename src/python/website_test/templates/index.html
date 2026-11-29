@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f2f3ed">
+    <title>Hello</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="greeting-panel" aria-labelledby="page-title">
+        <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> A little introduction</p>
+        <h1 id="page-title">Say hello.</h1>
+        <form method="post" class="name-form">
+          <label for="name">Your name</label>
+          <div class="input-row">
+            <input id="name" name="name" type="text" autocomplete="name" required value="{{ name }}">
+            <button type="submit">Say hello <span aria-hidden="true">&#8594;</span></button>
+          </div>
+        </form>
+        <p id="greeting" class="greeting" aria-live="polite">{% if name %}Hello {{ name }}{% endif %}</p>
+      </section>
+      <div class="page-note" aria-hidden="true"><span>01</span><span class="note-rule"></span><span>WELCOME</span></div>
+    </main>
+  </body>
+</html>
